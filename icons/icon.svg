@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Background badge gradient -->
+    <linearGradient id="bgGrad" x1="12" y1="8" x2="116" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28183D" />
+      <stop offset="55%" stop-color="#191029" />
+      <stop offset="100%" stop-color="#0E0818" />
+    </linearGradient>
+
+    <!-- Subtle warm glow behind the book stack -->
+    <radialGradient id="ambientGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#FF5C8D" stop-opacity="0.30" />
+      <stop offset="60%" stop-color="#7B3FE4" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#191029" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Book 1 (Bottom): Juicy Mango-Coral to Crimson (unified cover gradient) -->
+    <linearGradient id="bookBottomGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9F43" />
+      <stop offset="48%" stop-color="#FF4757" />
+      <stop offset="100%" stop-color="#C81956" />
+    </linearGradient>
+
+    <!-- Book 2 (Middle): Juicy Hot Pink to Electric Violet (unified cover gradient) -->
+    <linearGradient id="bookMidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF56B1" />
+      <stop offset="50%" stop-color="#9B36FF" />
+      <stop offset="100%" stop-color="#4D2AE8" />
+    </linearGradient>
+
+    <!-- Book 3 (Top): Juicy Mint-Cyan to Electric Cobalt (unified cover gradient) -->
+    <linearGradient id="bookTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5CF2C7" />
+      <stop offset="50%" stop-color="#12C2E9" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+
+    <!-- Warm cream pages gradient with subtle top shadow under cover -->
+    <linearGradient id="pagesGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DFC8AA" />
+      <stop offset="22%" stop-color="#FFF8EE" />
+      <stop offset="82%" stop-color="#F5E4CC" />
+      <stop offset="100%" stop-color="#E5CEAE" />
+    </linearGradient>
+
+    <!-- Bookmark ribbon gradient -->
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="100%" stop-color="#FF922B" />
+    </linearGradient>
+
+    <!-- Subtle Background Grain Filter -->
+    <filter id="bgGrain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="14" result="rawNoise" />
+      <feColorMatrix type="saturate" values="0" in="rawNoise" result="monoNoise" />
+      <feComponentTransfer in="monoNoise" result="softNoise">
+        <feFuncR type="linear" slope="1.4" intercept="-0.2" />
+        <feFuncG type="linear" slope="1.4" intercept="-0.2" />
+        <feFuncB type="linear" slope="1.4" intercept="-0.2" />
+        <feFuncA type="linear" slope="0.11" intercept="0" />
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="softNoise" result="blended" />
+      <feComposite operator="in" in="blended" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Tactile Risograph / Turbulence Grain Filter for the Books -->
+    <filter id="juicyGrain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="14" result="rawNoise" />
+      <feColorMatrix type="saturate" values="0" in="rawNoise" result="monoNoise" />
+      <feComponentTransfer in="monoNoise" result="softNoise">
+        <feFuncR type="linear" slope="1.6" intercept="-0.3" />
+        <feFuncG type="linear" slope="1.6" intercept="-0.3" />
+        <feFuncB type="linear" slope="1.6" intercept="-0.3" />
+        <feFuncA type="linear" slope="0.22" intercept="0" />
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="softNoise" result="blended" />
+      <feComposite operator="in" in="blended" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Soft drop shadow for stacked books -->
+    <filter id="bookShadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#070310" flood-opacity="0.58" />
+    </filter>
+
+    <!-- Clip to squircle badge -->
+    <clipPath id="badgeClip">
+      <rect x="4" y="4" width="120" height="120" rx="28" ry="28" />
+    </clipPath>
+  </defs>
+
+  <!-- Squircle Badge Base -->
+  <g clip-path="url(#badgeClip)">
+    <rect x="4" y="4" width="120" height="120" rx="28" ry="28" fill="url(#bgGrad)" filter="url(#bgGrain)" />
+    <rect x="4" y="4" width="120" height="120" rx="28" ry="28" fill="url(#ambientGlow)" />
+    <rect x="5" y="5" width="118" height="118" rx="27" ry="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+  </g>
+
+  <!-- Unified Book Stack -->
+  <g filter="url(#juicyGrain)">
+    <!-- BOOK 1 (Bottom - Coral/Mango) -->
+    <g filter="url(#bookShadow)" transform="translate(18, 76) rotate(-1.8 44 13)">
+      <!-- Cream page block nestled inside the binding -->
+      <path d="M 10 5.5 L 82 5.5 Q 84.5 13 82 20.5 L 10 20.5 Z" fill="url(#pagesGrad)" />
+      <!-- Crisp page lines -->
+      <line x1="15" y1="10.5" x2="79" y2="10.5" stroke="#D3B590" stroke-width="1.1" opacity="0.75" />
+      <line x1="15" y1="15" x2="79" y2="15" stroke="#D3B590" stroke-width="1.1" opacity="0.75" />
+      <!-- Single continuous C-shaped hardcover binding -->
+      <path d="M 10 0 L 84 0 Q 87 0 87 3 L 87 3.5 Q 87 6 84 6 L 13 6 C 7.5 6 7.5 20 13 20 L 84 20 Q 87 20 87 22.5 L 87 23 Q 87 26 84 26 L 10 26 C -1 26 -1 0 10 0 Z"
+            fill="url(#bookBottomGrad)" />
+      <!-- Top cover specular highlight -->
+      <path d="M 9 2.2 L 83 2.2" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+
+    <!-- BOOK 2 (Middle - Hot Pink/Violet) -->
+    <g filter="url(#bookShadow)" transform="translate(22, 50) rotate(2.2 44 13)">
+      <path d="M 10 5.5 L 82 5.5 Q 84.5 13 82 20.5 L 10 20.5 Z" fill="url(#pagesGrad)" />
+      <line x1="15" y1="10.5" x2="79" y2="10.5" stroke="#D3B590" stroke-width="1.1" opacity="0.75" />
+      <line x1="15" y1="15" x2="79" y2="15" stroke="#D3B590" stroke-width="1.1" opacity="0.75" />
+      <path d="M 10 0 L 84 0 Q 87 0 87 3 L 87 3.5 Q 87 6 84 6 L 13 6 C 7.5 6 7.5 20 13 20 L 84 20 Q 87 20 87 22.5 L 87 23 Q 87 26 84 26 L 10 26 C -1 26 -1 0 10 0 Z"
+            fill="url(#bookMidGrad)" />
+      <path d="M 9 2.2 L 83 2.2" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+
+    <!-- BOOK 3 (Top - Mint/Cyan/Cobalt with Bookmark Ribbon) -->
+    <g filter="url(#bookShadow)" transform="translate(17, 24) rotate(-2.5 44 13)">
+      <path d="M 10 5.5 L 82 5.5 Q 84.5 13 82 20.5 L 10 20.5 Z" fill="url(#pagesGrad)" />
+      <line x1="15" y1="10.5" x2="79" y2="10.5" stroke="#D3B590" stroke-width="1.1" opacity="0.75" />
+      <line x1="15" y1="15" x2="79" y2="15" stroke="#D3B590" stroke-width="1.1" opacity="0.75" />
+      <!-- Single continuous C-shaped hardcover binding -->
+      <path d="M 10 0 L 84 0 Q 87 0 87 3 L 87 3.5 Q 87 6 84 6 L 13 6 C 7.5 6 7.5 20 13 20 L 84 20 Q 87 20 87 22.5 L 87 23 Q 87 26 84 26 L 10 26 C -1 26 -1 0 10 0 Z"
+            fill="url(#bookTopGrad)" />
+      <path d="M 9 2.2 L 83 2.2" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.5" stroke-linecap="round" />
+      <!-- Golden ribbon emerging from under the top cover and draping over the bottom cover -->
+      <path d="M 60 6 L 69 6 L 69 29 L 64.5 24.5 L 60 29 Z" fill="url(#ribbonGrad)" />
+    </g>
+  </g>
+</svg>

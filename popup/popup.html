@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BundleStacker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-brand">
+        <img src="../icons/icon-48.png" alt="" class="logo" width="20" height="20" />
+        <h1>BundleStacker</h1>
+      </div>
+      <span id="item-count" class="badge" hidden>0 items</span>
+    </header>
+
+    <section id="empty-state" class="card muted" hidden>
+      <p id="empty-message">
+        Open a Humble Bundle library page (<code>humblebundle.com/home/library/...</code>) to queue downloads.
+      </p>
+    </section>
+
+    <section id="main-ui" hidden>
+      <p id="bundle-title" class="bundle-title"></p>
+
+      <div class="section">
+        <div class="section-label">Formats</div>
+        <div id="format-list" class="format-list"></div>
+      </div>
+
+      <div class="section row-between">
+        <label for="delay-select" class="section-label">Delay between clicks</label>
+        <select id="delay-select" class="select">
+          <option value="250">250 ms</option>
+          <option value="600">600 ms</option>
+          <option value="1000" selected>1000 ms</option>
+          <option value="1500">1500 ms</option>
+          <option value="2500">2500 ms</option>
+        </select>
+      </div>
+
+      <details class="section items-details">
+        <summary class="items-summary">
+          <span>Items (<span id="selected-item-count">0</span>)</span>
+          <span class="summary-actions">
+            <button type="button" id="select-all-btn" class="link-btn">All</button>
+            <button type="button" id="select-none-btn" class="link-btn">None</button>
+          </span>
+        </summary>
+        <div id="items-list" class="items-list"></div>
+      </details>
+
+      <section id="progress-box" class="card progress-box" hidden>
+        <div class="row-between">
+          <strong id="progress-status">Queueing...</strong>
+          <span id="progress-counter">0 / 0</span>
+        </div>
+        <div id="progress-detail" class="progress-detail"></div>
+        <div class="bar-wrap">
+          <div id="progress-bar" class="bar"></div>
+        </div>
+        <div class="progress-actions">
+          <button type="button" id="pause-btn" class="btn secondary">Pause</button>
+          <button type="button" id="stop-btn" class="btn danger">Stop</button>
+          <button type="button" id="retry-missed-btn" class="btn danger" hidden>
+            Retry Missed
+          </button>
+        </div>
+        <div id="missed-box" class="missed-box" hidden>
+          <div class="missed-title">Missed items</div>
+          <ul id="missed-list" class="missed-list"></ul>
+        </div>
+      </section>
+
+      <button type="button" id="start-btn" class="btn primary">
+        Queue 0 Downloads
+      </button>
+      <p id="error-text" class="error-text" hidden></p>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
